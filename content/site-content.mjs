@@ -375,9 +375,16 @@ export const siteContent = Object.freeze({
           {
             id: "doctoral-presentation",
             kind: "presentation",
-            label: text("Baixar apresentação da defesa", "Download defense presentation"),
+            label: text("Baixar apresentação em português", "Download presentation in Portuguese"),
             path: "documents/doctoral-presentation.pdf",
             downloadName: "matheus-ferraroni-sanches-apresentacao-doutorado.pdf",
+          },
+          {
+            id: "doctoral-presentation-en",
+            kind: "presentation",
+            label: text("Baixar apresentação em inglês", "Download presentation in English"),
+            path: "documents/doctoral-presentation-en.pdf",
+            downloadName: "matheus-ferraroni-sanches-doctoral-presentation-en.pdf",
           },
         ],
         records: [],
