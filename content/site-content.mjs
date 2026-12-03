@@ -361,9 +361,16 @@ export const siteContent = Object.freeze({
           {
             id: "doctoral-thesis",
             kind: "doctoral-thesis",
-            label: text("Baixar tese", "Download doctoral thesis"),
+            label: text("Baixar tese em português", "Download thesis in Portuguese"),
             path: "documents/doctoral-thesis.pdf",
             downloadName: "matheus-ferraroni-sanches-tese-doutorado.pdf",
+          },
+          {
+            id: "doctoral-thesis-en",
+            kind: "doctoral-thesis",
+            label: text("Baixar tese em inglês", "Download thesis in English"),
+            path: "documents/doctoral-thesis-en.pdf",
+            downloadName: "matheus-ferraroni-sanches-doctoral-thesis-en.pdf",
           },
           {
             id: "doctoral-presentation",

@@ -100,6 +100,14 @@ const academicWorks = [
         kind: "doctoral-thesis",
         path: "documents/doctoral-thesis.pdf",
         downloadName: "matheus-ferraroni-sanches-tese-doutorado.pdf",
+        label: { "pt-BR": "Baixar tese em português", en: "Download thesis in Portuguese" },
+      },
+      {
+        id: "doctoral-thesis-en",
+        kind: "doctoral-thesis",
+        path: "documents/doctoral-thesis-en.pdf",
+        downloadName: "matheus-ferraroni-sanches-doctoral-thesis-en.pdf",
+        label: { "pt-BR": "Baixar tese em inglês", en: "Download thesis in English" },
       },
       {
         id: "doctoral-presentation",
@@ -482,6 +490,9 @@ test("completed education cards expose academic metadata, downloads, and records
         assert.equal(link?.attributes.get("download"), document.downloadName);
         assert.equal(link?.attributes.get("data-document-id"), document.id);
         assert.equal(link?.attributes.get("data-document-kind"), document.kind);
+        if (document.label) {
+          assert.equal(textFromElementById(section, `academic-document-${document.id}`), document.label[page.locale]);
+        }
         assert.ok(!link?.attributes.has("data-analytics-id"));
         assert.ok(existsSync(resolve(repositoryRoot, "assets", document.path)));
       }
