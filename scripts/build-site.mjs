@@ -82,14 +82,14 @@ validateContent(siteContent);
 
 const expectedMetadata = {
   "pt-BR": {
-    title: "Matheus Ferraroni Sanches | CTO, P&D e Inteligência Artificial",
+    title: "Matheus Ferraroni Sanches | Tecnologia, P&D e IA",
     description:
-      "Matheus Ferraroni Sanches é CTO e diretor de P&D do Grupo Orion, professor na Unimar e doutor em Ciência da Computação pela Unicamp.",
+      "Matheus Ferraroni Sanches é professor na Unimar e doutor em Ciência da Computação pela Unicamp, com experiência em liderança de tecnologia, P&D e IA.",
   },
   en: {
-    title: "Matheus Ferraroni Sanches | CTO, R&D and Artificial Intelligence",
+    title: "Matheus Ferraroni Sanches | Technology, R&D and AI",
     description:
-      "Matheus Ferraroni Sanches is CTO and R&D Director at Grupo Orion and a professor at Unimar. He holds a PhD in Computer Science from Unicamp.",
+      "Matheus Ferraroni Sanches is a professor at Unimar and holds a PhD in Computer Science from Unicamp, with experience in technology, R&D and AI leadership.",
   },
 };
 

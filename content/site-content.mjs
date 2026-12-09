@@ -7,29 +7,26 @@ export const siteContent = Object.freeze({
     id: "matheus-ferraroni-sanches",
     name: "Matheus Ferraroni Sanches",
     title: text(
-      "Matheus Ferraroni Sanches | CTO, P&D e Inteligência Artificial",
-      "Matheus Ferraroni Sanches | CTO, R&D and Artificial Intelligence",
+      "Matheus Ferraroni Sanches | Tecnologia, P&D e IA",
+      "Matheus Ferraroni Sanches | Technology, R&D and AI",
     ),
     headline: text(
-      "CTO | Liderança em Tecnologia e P&D | Inteligência Artificial",
-      "CTO | Technology and R&D Leadership | Artificial Intelligence",
+      "Liderança em Tecnologia e P&D | Inteligência Artificial",
+      "Technology and R&D Leadership | Artificial Intelligence",
     ),
     description: text(
-      "Matheus Ferraroni Sanches é CTO e diretor de P&D do Grupo Orion, professor na Unimar e doutor em Ciência da Computação pela Unicamp.",
-      "Matheus Ferraroni Sanches is CTO and R&D Director at Grupo Orion and a professor at Unimar. He holds a PhD in Computer Science from Unicamp.",
+      "Matheus Ferraroni Sanches é professor na Unimar e doutor em Ciência da Computação pela Unicamp, com experiência em liderança de tecnologia, P&D e IA.",
+      "Matheus Ferraroni Sanches is a professor at Unimar and holds a PhD in Computer Science from Unicamp, with experience in technology, R&D and AI leadership.",
     ),
     summary: text(
-      "CTO e diretor de P&D do Grupo Orion, responsável pela estratégia tecnológica, portfólio de inovação, transformação digital e adoção corporativa de IA. Forma equipes multidisciplinares e lidera o desenvolvimento de produtos que integram software, hardware e engenharia, com profundidade técnica em cloud, sistemas distribuídos e modelos de linguagem. É professor na Unimar, mestre e doutor em Ciência da Computação pela Unicamp.",
-      "CTO and R&D Director at Grupo Orion, responsible for technology strategy, the innovation portfolio, digital transformation and enterprise AI adoption. Builds multidisciplinary teams and leads product development spanning software, hardware and engineering, with technical depth in cloud, distributed systems and language models. A professor at Unimar, he holds a PhD and a master’s degree in Computer Science from Unicamp.",
+      "Professor na Unimar, mestre e doutor em Ciência da Computação pela Unicamp. Foi CTO e diretor de P&D do Grupo Orion Sistemas Agrícolas, onde liderou a estratégia tecnológica, a estruturação do CINTEC e a adoção corporativa de IA. Tem experiência em formação de equipes multidisciplinares e no desenvolvimento de produtos que integram software, hardware e engenharia.",
+      "A professor at Unimar, he holds a PhD and a master’s degree in Computer Science from Unicamp. He served as CTO and R&D Director at Grupo Orion Sistemas Agrícolas, where he led technology strategy, the establishment of CINTEC and enterprise AI adoption. His experience includes building multidisciplinary teams and developing products that integrate software, hardware and engineering.",
     ),
     socialCardAlt: text(
-      "Matheus Ferraroni Sanches — CTO, diretor de P&D e Inteligência Artificial",
-      "Matheus Ferraroni Sanches — CTO, R&D Director and Artificial Intelligence",
+      "Matheus Ferraroni Sanches — Liderança em Tecnologia e P&D · Inteligência Artificial",
+      "Matheus Ferraroni Sanches — Technology and R&D Leadership · Artificial Intelligence",
     ),
-    jobTitles: text(
-      ["Diretor de Tecnologia (CTO)", "Diretor de P&D", "Professor", "Pesquisador em Ciência da Computação"],
-      ["Chief Technology Officer (CTO)", "R&D Director", "Professor", "Computer Science Researcher"],
-    ),
+    jobTitles: text(["Professor"], ["Professor"]),
     knowsAbout: text(
       [
         "Estratégia tecnológica",
@@ -185,53 +182,7 @@ export const siteContent = Object.freeze({
   ],
 
   experience: {
-    current: [
-      {
-        id: "orion-cto",
-        role: text(
-          "Diretor de Tecnologia (CTO) e Diretor de P&D, Grupo Orion Sistemas Agrícolas",
-          "Chief Technology Officer (CTO) and R&D Director, Grupo Orion Sistemas Agrícolas",
-        ),
-        period: text("Jul/2025, atual", "Jul 2025–present"),
-        description: text(
-          "Lidera a tecnologia nas empresas do Grupo Orion, definindo roadmap, arquitetura e padrões de software, hardware, cloud e infraestrutura, além da estratégia da plataforma digital da CYGNI AgroScience.",
-          "Leads technology across Grupo Orion companies, defining the roadmap, architecture and standards for software, hardware, cloud and infrastructure, as well as the strategy for CYGNI AgroScience's digital platform.",
-        ),
-        highlights: [
-          text(
-            "Estruturou do zero o CINTEC (Centro de Inovação e Tecnologia), com uma equipe multidisciplinar de cinco profissionais. Dirige o portfólio de P&D, define prioridades com a presidência e planeja investimentos, recursos e marcos de desenvolvimento conforme o calendário das safras.",
-            "Built CINTEC (Innovation and Technology Center) from the ground up with a multidisciplinary team of five. Directs the R&D portfolio, sets priorities with the company's leadership and plans investments, resources and development milestones around the crop calendar.",
-          ),
-          text(
-            "No primeiro ano à frente do CINTEC, conduziu o desenvolvimento de máquinas agrícolas, sistemas embarcados e instrumentação: um protótipo entregue a cliente parceiro para testes, dois sistemas em testes de campo e dois equipamentos laboratoriais prontos para uso.",
-            "In his first year leading CINTEC, guided the development of agricultural machinery, embedded systems and instrumentation: one prototype delivered to a partner customer for testing, two systems in field trials and two laboratory devices ready for use.",
-          ),
-          text(
-            "Lidera a adoção corporativa de IA, com diretrizes de uso seguro, capacitação e integração de modelos aos sistemas internos via MCP. Incorporou IA a fluxos de engenharia, como o roteamento automatizado de mangueiras hidráulicas.",
-            "Leads enterprise AI adoption through safe-use guidelines, training and model integration with internal systems via MCP. Incorporated AI into engineering workflows, including automated hydraulic hose routing.",
-          ),
-          text(
-            "Coordena a pesquisa em biológicos integrada aos projetos do CINTEC, apoiando o refinamento de protocolos e organizando pessoas, cronogramas e recursos de ensaios que já validaram parâmetros adotados em equipamentos de aplicação.",
-            "Coordinates biological research integrated with CINTEC projects, supporting protocol refinement and organizing people, schedules and trial resources. These trials have validated parameters adopted in application equipment.",
-          ),
-          text(
-            "Lidera a implantação do SAP com cerca de 20 líderes da fábrica e do escritório, respondendo por planejamento, escopo, atividades, prazos e entregas. Implantou o fluxo CAP/FAE para controle de alterações de engenharia entre as áreas envolvidas.",
-            "Leads the SAP implementation with around 20 factory and office leaders, taking responsibility for planning, scope, activities, deadlines and deliverables. Introduced the CAP/FAE workflow to control engineering changes across the teams involved.",
-          ),
-        ],
-      },
-      {
-        id: "orion-cto-initial",
-        role: text(
-          "Diretor de Tecnologia (CTO), Grupo Orion Sistemas Agrícolas",
-          "Chief Technology Officer (CTO), Grupo Orion Sistemas Agrícolas",
-        ),
-        period: text("Abr/2025 – Jun/2025", "Apr 2025–Jun 2025"),
-        description: text(
-          "Assumiu a liderança de tecnologia das empresas do Grupo Orion, ampliando a responsabilidade anteriormente concentrada na CYGNI e passando a responder pelo roadmap tecnológico, arquitetura, sistemas e iniciativas de transformação digital do grupo.",
-          "Took on technology leadership across Grupo Orion companies, expanding responsibilities previously focused on CYGNI to cover the group's technology roadmap, architecture, systems and digital transformation initiatives.",
-        ),
-      },
+    featured: [
       {
         id: "unimar-professor",
         role: text(
@@ -270,6 +221,52 @@ export const siteContent = Object.freeze({
           rankingUrl: "https://www.semesp.org.br/conic/resultados/?edicao=2026",
           rankingLabel: text("Ver ranking oficial", "View official ranking"),
         },
+      },
+      {
+        id: "orion-cto",
+        role: text(
+          "Diretor de Tecnologia (CTO) e Diretor de P&D, Grupo Orion Sistemas Agrícolas",
+          "Chief Technology Officer (CTO) and R&D Director, Grupo Orion Sistemas Agrícolas",
+        ),
+        period: text("Jul/2025 – Dez/2026", "Jul 2025–Dec 2026"),
+        description: text(
+          "Liderou a tecnologia nas empresas do Grupo Orion, definindo roadmap, arquitetura e padrões de software, hardware, cloud e infraestrutura, além da estratégia da plataforma digital da CYGNI AgroScience.",
+          "Led technology across Grupo Orion companies, defining the roadmap, architecture and standards for software, hardware, cloud and infrastructure, as well as the strategy for CYGNI AgroScience's digital platform.",
+        ),
+        highlights: [
+          text(
+            "Estruturou do zero o CINTEC (Centro de Inovação e Tecnologia), com uma equipe multidisciplinar de cinco profissionais. Dirigiu o portfólio de P&D, definiu prioridades com a presidência e planejou investimentos, recursos e marcos de desenvolvimento conforme o calendário das safras.",
+            "Built CINTEC (Innovation and Technology Center) from the ground up with a multidisciplinary team of five. Directed the R&D portfolio, set priorities with the company's leadership and planned investments, resources and development milestones around the crop calendar.",
+          ),
+          text(
+            "No primeiro ano à frente do CINTEC, conduziu o desenvolvimento de máquinas agrícolas, sistemas embarcados e instrumentação: um protótipo entregue a cliente parceiro para testes, dois sistemas em testes de campo e dois equipamentos laboratoriais prontos para uso.",
+            "In his first year leading CINTEC, guided the development of agricultural machinery, embedded systems and instrumentation: one prototype delivered to a partner customer for testing, two systems in field trials and two laboratory devices ready for use.",
+          ),
+          text(
+            "Liderou a adoção corporativa de IA, com diretrizes de uso seguro, capacitação e integração de modelos aos sistemas internos via MCP. Incorporou IA a fluxos de engenharia, como o roteamento automatizado de mangueiras hidráulicas.",
+            "Led enterprise AI adoption through safe-use guidelines, training and model integration with internal systems via MCP. Incorporated AI into engineering workflows, including automated hydraulic hose routing.",
+          ),
+          text(
+            "Coordenou a pesquisa em biológicos integrada aos projetos do CINTEC, apoiando o refinamento de protocolos e organizando pessoas, cronogramas e recursos de ensaios que já validaram parâmetros adotados em equipamentos de aplicação.",
+            "Coordinated biological research integrated with CINTEC projects, supporting protocol refinement and organizing people, schedules and trial resources. These trials validated parameters adopted in application equipment.",
+          ),
+          text(
+            "Liderou a implantação do SAP com cerca de 20 líderes da fábrica e do escritório, respondendo por planejamento, escopo, atividades, prazos e entregas. Implantou o fluxo CAP/FAE para controle de alterações de engenharia entre as áreas envolvidas.",
+            "Led the SAP implementation with around 20 factory and office leaders, taking responsibility for planning, scope, activities, deadlines and deliverables. Introduced the CAP/FAE workflow to control engineering changes across the teams involved.",
+          ),
+        ],
+      },
+      {
+        id: "orion-cto-initial",
+        role: text(
+          "Diretor de Tecnologia (CTO), Grupo Orion Sistemas Agrícolas",
+          "Chief Technology Officer (CTO), Grupo Orion Sistemas Agrícolas",
+        ),
+        period: text("Abr/2025 – Jun/2025", "Apr 2025–Jun 2025"),
+        description: text(
+          "Assumiu a liderança de tecnologia das empresas do Grupo Orion, ampliando a responsabilidade anteriormente concentrada na CYGNI e passando a responder pelo roadmap tecnológico, arquitetura, sistemas e iniciativas de transformação digital do grupo.",
+          "Took on technology leadership across Grupo Orion companies, expanding responsibilities previously focused on CYGNI to cover the group's technology roadmap, architecture, systems and digital transformation initiatives.",
+        ),
       },
       {
         id: "cygni-cto",

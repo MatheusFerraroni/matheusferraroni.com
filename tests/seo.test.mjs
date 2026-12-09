@@ -25,9 +25,9 @@ const pages = [
     locale: "pt-BR",
     path: "index.html",
     canonical: `${siteOrigin}/`,
-    title: "Matheus Ferraroni Sanches | CTO, P&D e Inteligência Artificial",
+    title: "Matheus Ferraroni Sanches | Tecnologia, P&D e IA",
     description:
-      "Matheus Ferraroni Sanches é CTO e diretor de P&D do Grupo Orion, professor na Unimar e doutor em Ciência da Computação pela Unicamp.",
+      "Matheus Ferraroni Sanches é professor na Unimar e doutor em Ciência da Computação pela Unicamp, com experiência em liderança de tecnologia, P&D e IA.",
     ogLocale: "pt_BR",
     socialCard: `${siteOrigin}/assets/image/social-card-pt-br.png`,
     toolsLabel: "Ferramentas",
@@ -36,9 +36,9 @@ const pages = [
     locale: "en",
     path: "en/index.html",
     canonical: `${siteOrigin}/en/`,
-    title: "Matheus Ferraroni Sanches | CTO, R&D and Artificial Intelligence",
+    title: "Matheus Ferraroni Sanches | Technology, R&D and AI",
     description:
-      "Matheus Ferraroni Sanches is CTO and R&D Director at Grupo Orion and a professor at Unimar. He holds a PhD in Computer Science from Unicamp.",
+      "Matheus Ferraroni Sanches is a professor at Unimar and holds a PhD in Computer Science from Unicamp, with experience in technology, R&D and AI leadership.",
     ogLocale: "en_US",
     socialCard: `${siteOrigin}/assets/image/social-card-en.png`,
     toolsLabel: "Tools",
@@ -358,6 +358,10 @@ for (const page of pages) {
     assert.equal(profilePage?.inLanguage, page.locale);
     assert.equal(profilePage?.mainEntity?.["@id"], `${siteOrigin}/#person`);
     assert.equal(person?.["@id"], `${siteOrigin}/#person`);
+    assert.deepEqual(person?.jobTitle, ["Professor"]);
+    assert.deepEqual(person?.worksFor, [
+      { "@type": "CollegeOrUniversity", name: "Universidade de Marília (UNIMAR)" },
+    ]);
     assert.deepEqual(person?.sameAs, expectedSameAs);
     assert.ok(!person?.image, "Person must not claim a profile image that is not present");
   });
@@ -528,10 +532,10 @@ test("professional history and awards expose the confirmed corrections and resul
   const cit = siteContent.experience.previous.find(
     (entry) => entry.id === "cit-data-scientist"
   );
-  const cygni = siteContent.experience.current.find((entry) => entry.id === "cygni-cto");
+  const cygni = siteContent.experience.featured.find((entry) => entry.id === "cygni-cto");
   const cygniTechLead = siteContent.experience.previous.find((entry) => entry.id === "cygni-tech-lead");
-  const orion = siteContent.experience.current.find((entry) => entry.id === "orion-cto");
-  const initialOrion = siteContent.experience.current.find((entry) => entry.id === "orion-cto-initial");
+  const orion = siteContent.experience.featured.find((entry) => entry.id === "orion-cto");
+  const initialOrion = siteContent.experience.featured.find((entry) => entry.id === "orion-cto-initial");
   const programmingAward = siteContent.awards.other.find(
     (entry) => entry.id === "regional-programming-third-place"
   );
@@ -552,14 +556,14 @@ test("professional history and awards expose the confirmed corrections and resul
   assert.match(cygniTechLead?.description["pt-BR"], /duplicou a velocidade de processamento/);
   assert.match(cygniTechLead?.description.en, /10% and doubled processing speed/);
   assert.equal(cygniTechLead?.period["pt-BR"], "Dez/2019 – Ago/2020");
-  assert.equal(orion?.period["pt-BR"], "Jul/2025, atual");
-  assert.equal(orion?.period.en, "Jul 2025–present");
+  assert.equal(orion?.period["pt-BR"], "Jul/2025 – Dez/2026");
+  assert.equal(orion?.period.en, "Jul 2025–Dec 2026");
   assert.equal(initialOrion?.period["pt-BR"], "Abr/2025 – Jun/2025");
   assert.equal(initialOrion?.period.en, "Apr 2025–Jun 2025");
   const orionHighlights = orion.highlights.map((highlight) => highlight["pt-BR"]).join(" ");
   assert.match(orionHighlights, /CINTEC/);
   assert.match(orionHighlights, /cinco profissionais/);
-  assert.match(orionHighlights, /Coordena a pesquisa em biológicos integrada aos projetos do CINTEC/);
+  assert.match(orionHighlights, /Coordenou a pesquisa em biológicos integrada aos projetos do CINTEC/);
   assert.match(orionHighlights, /MCP/);
   assert.match(orionHighlights, /SAP com cerca de 20 líderes/);
   assert.match(orionHighlights, /CAP\/FAE/);
@@ -578,8 +582,15 @@ test("professional history and awards expose the confirmed corrections and resul
     const techLeadRendered = textFromElementById(html, "experience-cygni-tech-lead");
     assert.match(techLeadRendered, /10%/);
     assert.match(techLeadRendered, page.locale === "pt-BR" ? /duplicou/ : /doubled/);
-    assert.ok(html.includes(orion.period[page.locale]));
-    assert.ok(html.includes(initialOrion.period[page.locale]));
+    const unimarRendered = textFromElementById(html, "experience-unimar-professor");
+    const orionRendered = textFromElementById(html, "experience-orion-cto");
+    const initialOrionRendered = textFromElementById(html, "experience-orion-cto-initial");
+    assert.ok(unimarRendered.includes(page.locale === "pt-BR" ? "Jan/2025, atual" : "Jan 2025–present"));
+    assert.ok(orionRendered.includes(orion.period[page.locale]));
+    assert.ok(initialOrionRendered.includes(initialOrion.period[page.locale]));
+    assert.ok(
+      html.indexOf('id="experience-unimar-professor"') < html.indexOf('id="experience-orion-cto"')
+    );
     for (const highlight of orion.highlights) {
       assert.ok(html.includes(highlight[page.locale]
         .replaceAll("&", "&amp;").replaceAll("'", "&#39;")));

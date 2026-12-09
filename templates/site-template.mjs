@@ -111,8 +111,8 @@ const renderResearchSupervision = (supervision, locale) => {
               </section>`;
 };
 
-const renderCurrentExperience = (locale) =>
-  siteContent.experience.current
+const renderFeaturedExperience = (locale) =>
+  siteContent.experience.featured
     .map(
       (experience) => `
             <div id="experience-${escapeHtml(experience.id)}" class="rounded-[1.5rem] border border-white/8 bg-white/3 p-5">
@@ -360,7 +360,6 @@ const createStructuredData = (locale, canonical) => {
         jobTitle: localized(siteContent.person.jobTitles, locale),
         knowsAbout: localized(siteContent.person.knowsAbout, locale),
         worksFor: [
-          { "@type": "Organization", name: "Orion Sistemas Agrícolas" },
           { "@type": "CollegeOrUniversity", name: "Universidade de Marília (UNIMAR)" },
         ],
         affiliation: {
@@ -483,7 +482,7 @@ ${renderLanguageNavigation(locale)}
       <section class="mx-auto grid w-full max-w-7xl gap-5 px-6 pb-24 sm:px-10 lg:px-16">
         <article id="experience" class="rounded-[2rem] border border-white/10 bg-slate-950/45 p-6 backdrop-blur-md sm:p-8">
           <h2 class="text-2xl font-semibold tracking-[-0.04em] text-white sm:text-3xl">${text(siteContent.sectionTitles.experience, locale)}</h2>
-          <div class="mt-6 grid gap-6">${renderCurrentExperience(locale)}
+          <div class="mt-6 grid gap-6">${renderFeaturedExperience(locale)}
             <div class="rounded-[1.5rem] border border-white/8 bg-white/3 p-5">
               <h3 class="text-xl font-semibold text-white">${text(siteContent.sectionTitles.previousExperience, locale)}</h3>
               <ul class="mt-4 grid gap-3 text-sm leading-7 text-slate-300 sm:text-base">${renderPreviousExperience(locale)}
