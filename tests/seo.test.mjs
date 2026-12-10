@@ -722,7 +722,12 @@ test("MaGa Chess pages expose the shared contact dialog and public privacy infor
   assert.match(app, /<h1[^>]*>MaGa Chess<\/h1>/);
   assert.ok(app.includes(`href="${siteOrigin}${privacyPath}"`));
   assert.match(privacy, /<h1[^>]*>Política de privacidade do MaGa Chess<\/h1>/);
-  assert.match(privacy, /Configurações → Remover anúncios → Opções de privacidade dos anúncios/);
+  assert.match(privacy, /Esta política se aplica ao MaGa Chess para iPhone, iPad e Android/);
+  assert.match(privacy, /conexão autenticada e criptografada/);
+  assert.match(privacy, /<strong>Opções de privacidade dos anúncios<\/strong>/);
+  assert.match(privacy, /<strong>Abrir revisão<\/strong> e <strong>Ver anúncio e revisar<\/strong>/);
+  assert.match(privacy, /StoreKit ou do Google Play Billing/);
+  assert.match(privacy, /verifica a assinatura do comprovante fornecido pela Google Play/);
   assert.equal(
     readRepositoryFile("app-ads.txt"),
     "google.com, pub-8780410675865678, DIRECT, f08c47fec0942fa0\n",
