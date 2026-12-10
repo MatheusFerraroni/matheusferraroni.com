@@ -5,7 +5,15 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { siteContent, supportedLocales } from "../content/site-content.mjs";
-import { renderPage, renderRobots, renderSitemap } from "../templates/site-template.mjs";
+import {
+  magaChessPath,
+  magaChessPrivacyPath,
+  renderMaGaChessApp,
+  renderMaGaChessPrivacy,
+  renderPage,
+  renderRobots,
+  renderSitemap,
+} from "../templates/site-template.mjs";
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const checkOnly = process.argv.includes("--check");
@@ -106,6 +114,8 @@ for (const locale of supportedLocales) {
 const generatedFiles = new Map([
   ["index.html", renderPage("pt-BR")],
   ["en/index.html", renderPage("en")],
+  [`${magaChessPath.slice(1)}.html`, renderMaGaChessApp()],
+  [`${magaChessPrivacyPath.slice(1)}.html`, renderMaGaChessPrivacy()],
   ["sitemap.xml", renderSitemap()],
   ["robots.txt", renderRobots()],
 ]);

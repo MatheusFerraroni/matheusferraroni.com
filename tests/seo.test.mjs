@@ -687,10 +687,46 @@ test("sitemap and robots expose only the intended public routes", () => {
   const robots = readRepositoryFile("robots.txt");
   const locations = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
 
-  assert.deepEqual(locations, [`${siteOrigin}/`, `${siteOrigin}/en/`]);
+  assert.deepEqual(locations, [
+    `${siteOrigin}/`,
+    `${siteOrigin}/en/`,
+    `${siteOrigin}/apps/MaGaChess`,
+    `${siteOrigin}/apps/MaGaChess/privacidade`,
+  ]);
   assert.match(robots, /^User-agent: \*$/m);
   assert.match(robots, /^Allow: \/$/m);
   assert.match(robots, new RegExp(`^Sitemap: ${siteOrigin}/sitemap\\.xml$`, "m"));
+});
+
+test("MaGa Chess pages expose the shared contact dialog and public privacy information", () => {
+  const appPath = "/apps/MaGaChess";
+  const privacyPath = `${appPath}/privacidade`;
+  const app = readRepositoryFile(`${appPath.slice(1)}.html`);
+  const privacy = readRepositoryFile(`${privacyPath.slice(1)}.html`);
+  const homeContact = findTagById(readRepositoryFile("index.html"), "contact-button");
+
+  for (const [path, html] of [[appPath, app], [privacyPath, privacy]]) {
+    const canonical = findTag(html, "link", "rel", "canonical");
+    const contact = findTagById(html, "contact-button");
+    const dialog = findTagById(html, "contact-modal");
+    const emailLink = findTagById(html, "contact-email-link");
+
+    assert.equal(canonical?.attributes.get("href"), `${siteOrigin}${path}`);
+    assert.ok(contact && dialog && emailLink);
+    assert.deepEqual(contact.attributes, homeContact.attributes);
+    assert.equal(dialog.attributes.get("role"), "dialog");
+    assert.equal(emailLink.attributes.get("href"), "mailto:matheussanches531@gmail.com");
+    assert.ok(!findTagById(html, "analytics-consent-banner"));
+  }
+
+  assert.match(app, /<h1[^>]*>MaGa Chess<\/h1>/);
+  assert.ok(app.includes(`href="${siteOrigin}${privacyPath}"`));
+  assert.match(privacy, /<h1[^>]*>Política de privacidade do MaGa Chess<\/h1>/);
+  assert.match(privacy, /Configurações → Remover anúncios → Opções de privacidade dos anúncios/);
+  assert.equal(
+    readRepositoryFile("app-ads.txt"),
+    "google.com, pub-8780410675865678, DIRECT, f08c47fec0942fa0\n",
+  );
 });
 
 test("social cards have the required dimensions", () => {

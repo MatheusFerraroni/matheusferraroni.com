@@ -752,6 +752,11 @@
       closeModal();
     }
   });
+
+  if (!consentBanner) {
+    return;
+  }
+
   window.addEventListener("resize", updateConsentBannerOffset);
 
   currentConsentStatus = readConsent();

@@ -13,7 +13,7 @@
     "build:css:check": "node ./scripts/check-css.mjs",
     "check": "npm run build:check && npm run build:css:check && npm run validate:html && npm test && node --check ./assets/js/site.js && node --check ./assets/js/sketch.js",
     "test": "node --test",
-    "validate:html": "html-validate ./index.html ./en/index.html",
+    "validate:html": "html-validate ./index.html ./en/index.html ./apps/MaGaChess.html ./apps/MaGaChess/privacidade.html",
     "watch:css": "tailwindcss -i ./assets/css/tailwind.css -o ./assets/css/styles.css --watch"
   },
   "dependencies": {
