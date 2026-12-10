@@ -720,6 +720,11 @@ test("MaGa Chess pages expose the shared contact dialog and public privacy infor
   }
 
   assert.match(app, /<h1[^>]*>MaGa Chess<\/h1>/);
+  assert.match(app, /<p>Xadrez para iPhone e iPad, além de celulares e tablets Android\./);
+  assert.match(
+    findTag(app, "meta", "name", "description")?.attributes.get("content"),
+    /iPhone, iPad, celulares e tablets Android/,
+  );
   assert.ok(app.includes(`href="${siteOrigin}${privacyPath}"`));
   assert.match(privacy, /<h1[^>]*>Política de privacidade do MaGa Chess<\/h1>/);
   assert.match(privacy, /Esta política se aplica ao MaGa Chess para iPhone, iPad e Android/);

@@ -662,9 +662,9 @@ const renderAppSection = (title, content) => `
 export const renderMaGaChessApp = () => renderMaGaChessPage({
   path: magaChessPath,
   title: "MaGa Chess",
-  description: "Xadrez para iPhone e iPad, com bots, revisão de partidas e comentários em voz de um treinador em português.",
+  description: "Xadrez para iPhone, iPad, celulares e tablets Android, com bots, revisão de partidas e comentários em voz de um treinador em português.",
   content: `
-        <p>Xadrez para iPhone e iPad. Jogue contra bots de diferentes estilos e níveis, revise cada lance e ouça os comentários do treinador em português.</p>
+        <p>Xadrez para iPhone e iPad, além de celulares e tablets Android. Jogue contra bots de diferentes estilos e níveis, revise cada lance e ouça os comentários do treinador em português.</p>
         <ul class="my-5 list-disc space-y-2 pl-5">
           <li>Jogue contra bots ou com outra pessoa no mesmo aparelho.</li>
           <li>Jogue por proximidade pela rede local com outro aparelho compatível.</li>
