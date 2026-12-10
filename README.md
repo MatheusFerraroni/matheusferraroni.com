@@ -1,78 +1,44 @@
-# Matheus Ferraroni — site pessoal
+# Matheus Ferraroni Sanches
 
-Portfólio estático bilíngue, publicado no GitHub Pages em
-[`matheusferraroni.com`](https://matheusferraroni.com). O conteúdo principal é HTML
-pré-renderizado, com Tailwind CSS e uma animação de fundo em p5.js executada localmente.
+My portfolio brings together research in natural language processing, software projects, teaching and professional experience. Both language versions include links to publications, academic work and selected projects.
 
-## Idiomas e estrutura
+[Visit in English](https://matheusferraroni.com/en/) · [Visitar em português](https://matheusferraroni.com/)
 
-- `/`: página canônica em português brasileiro (`pt-BR`).
-- `/en/`: página canônica em inglês (`en`).
-- `content/site-content.mjs`: fonte de conteúdo e traduções.
-- `templates/site-template.mjs`: template compartilhado das páginas e arquivos SEO.
-- `scripts/build-site.mjs`: gerador determinístico.
-- `assets/css/tailwind.css`: CSS-fonte; `assets/css/styles.css` é o resultado compilado.
-- `assets/js/sketch.js`: animação p5.js; `assets/js/site.js` controla a interface.
+## How the site works
 
-`index.html`, `en/index.html`, `robots.txt` e `sitemap.xml` são gerados. Não os edite
-diretamente: altere o conteúdo ou o template e execute o build.
+A [shared content file](content/site-content.mjs) holds the Portuguese and English versions of each entry. A [Node.js generator](scripts/build-site.mjs) checks for missing translations and duplicate identifiers, then renders static HTML from a [common template](templates/site-template.mjs). Both versions have their own URLs and can be read without waiting for a client-side translation request.
 
-## Desenvolvimento
+GitHub Pages serves the generated files from the root of the main branch. [CNAME](CNAME) binds the custom domain. The site serves its own styles, images and p5.js library. The [background sketch](assets/js/sketch.js) and [interface code](assets/js/site.js) run in the browser.
 
-Requer Node.js `^22.22.0` ou `>=24.8.0`.
+## Make a change
+
+For a biography, publication or project update, edit both translations in the content file. For markup or metadata changes, edit the template. The build also generates the MaGa Chess information and privacy pages, `robots.txt` and `sitemap.xml`. Direct changes to generated files will be overwritten.
+
+Use Node.js `^22.22.0` or `>=24.8.0` with npm. Run these commands from the repository root.
 
 ```sh
-npm install
+npm ci
 npm run build
+npm run check
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Comandos disponíveis:
+Preview [Portuguese](http://localhost:8000/) and [English](http://localhost:8000/en/) over HTTP so paths resolve as they do on GitHub Pages. Include updated generated files when publishing a change.
 
-- `npm run build:pages`: gera as duas páginas, `robots.txt` e `sitemap.xml`.
-- `npm run build:css`: compila e minifica o Tailwind.
-- `npm run build`: executa as duas etapas na ordem correta.
-- `npm run build:check`: confirma que os arquivos gerados estão atualizados, sem gravá-los.
-- `npm run build:css:check`: recompila em uma pasta temporária e detecta CSS versionado desatualizado.
-- `npm run check`: valida geração, HTML, SEO, assets e sintaxe JavaScript.
-- `npm test`: executa a suíte de regressão com `node:test`.
-- `npm run watch:css`: recompila o CSS durante mudanças visuais.
+| Task | Command |
+| --- | --- |
+| Regenerate HTML and search metadata | `npm run build:pages` |
+| Compile [Tailwind source](assets/css/tailwind.css) into [styles.css](assets/css/styles.css) | `npm run build:css` |
+| Recompile CSS while editing | `npm run watch:css` |
+| Detect stale generated output without replacing it | `npm run build:check` and `npm run build:css:check` |
+| Run the [regression tests](tests/seo.test.mjs) | `npm test` |
 
-Para testar localmente, sirva a raiz por HTTP; abrir os HTMLs diretamente com `file://`
-não reproduz corretamente as rotas e os caminhos do GitHub Pages.
+## Search, previews and privacy
 
-## SEO e compartilhamento
+Each portfolio page has its own canonical URL, reciprocal language links, localized sharing metadata and structured data for the site, profile and person. The [image directory](assets/image/) contains editable SVG sources and 1200 × 630 PNG previews for both languages.
 
-As páginas possuem canonical autorreferente, `hreflang` recíproco, Open Graph,
-Twitter Card e JSON-LD com `WebSite`, `ProfilePage` e `Person`. Os cards sociais
-localizados ficam em `assets/image/social-card-*.png`; os SVGs correspondentes são
-as fontes editáveis de 1200 × 630.
+After a structural change, check both live pages, [robots.txt](https://matheusferraroni.com/robots.txt) and the [sitemap](https://matheusferraroni.com/sitemap.xml). Validate the structured data. For indexing changes, use the DNS-verified domain in Google Search Console to submit the sitemap and inspect both language URLs.
 
-Depois de publicar uma alteração estrutural:
+The site loads Google Analytics 4 only after opt-in. Acceptance persists in the browser. Declining closes the notice for the current page. Visitors can withdraw consent from the privacy dialog in the footer. Interaction events use predefined identifiers and omit free text, email addresses and query parameters. Advertising consent stays denied, Google Signals and ad personalization are disabled, and the site sets no User-ID.
 
-1. Confirme que `/`, `/en/`, `/robots.txt` e `/sitemap.xml` respondem com HTTP 200.
-2. Valide as duas páginas no Rich Results Test.
-3. Verifique o domínio no Google Search Console por DNS.
-4. Envie `https://matheusferraroni.com/sitemap.xml`.
-5. Inspecione e solicite indexação de `/` e `/en/`.
-
-O site usa o Google Analytics 4 somente após consentimento explícito. Antes do
-aceite, a tag externa não é carregada e nenhuma medição é enviada ao Google. O
-aceite é mantido no navegador; a recusa apenas fecha o aviso na página atual e a
-revogação remove o aceite salvo. As opções também ficam disponíveis no modal
-acessível de privacidade no rodapé, em português e inglês.
-
-A implementação mede visualizações e interações identificadas por valores fixos,
-sem enviar texto livre, e-mail ou parâmetros de consulta. O código mantém os
-consentimentos de anúncios negados, desativa Google Signals e personalização
-publicitária e não define User-ID.
-
-Antes da publicação, confirme no painel do GA4 que a **medição aprimorada está
-desativada** e que a **retenção de dados de usuários e eventos está em 14 meses**.
-Essas duas opções pertencem à propriedade/ao fluxo de dados e não podem ser
-impostas pelo código deste repositório.
-
-## Publicação
-
-O GitHub Pages publica os arquivos versionados da branch principal e da pasta raiz.
-O arquivo `CNAME` mantém o domínio personalizado, e todos os assets necessários são
-servidos pelo próprio repositório, sem CDN.
+Two settings require a separate check in the GA4 property before publication. Keep enhanced measurement disabled and set user and event data retention to 14 months.
