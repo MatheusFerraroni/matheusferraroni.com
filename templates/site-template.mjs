@@ -697,6 +697,35 @@ export const renderMaGaChessPrivacy = () => renderMaGaChessPage({
           <div>${renderContactButton("pt-BR")}</div>`)}`,
 });
 
+export const final36Path = "/apps/Final36";
+export const final36PrivacyPath = `${final36Path}/privacidade`;
+
+export const renderFinal36App = () => renderMaGaChessPage({
+  path: final36Path,
+  title: "Final 36",
+  description: "Suporte do Final 36, simulador de voo para dispositivos móveis.",
+  content: `
+        <p>Final 36 é um simulador de voo com aeronaves e cenários para explorar no aparelho.</p>${renderAppSection("Suporte", `
+          <p>Para relatar problemas, tirar dúvidas ou enviar sugestões, use o botão <strong>Contato</strong> desta página. Se possível, informe o modelo do aparelho, a versão do sistema e os passos para reproduzir o problema.</p>
+          <div>${renderContactButton("pt-BR")}</div>
+          <p><a class="${appLinkClass}" href="${final36PrivacyPath}">Política de privacidade do Final 36</a></p>`)}`,
+});
+
+export const renderFinal36Privacy = () => renderMaGaChessPage({
+  path: final36PrivacyPath,
+  title: "Política de privacidade do Final 36",
+  description: "Informações sobre dados locais, mapas opcionais e compras no Final 36.",
+  content: `
+        <p>Esta política se aplica ao Final 36. O responsável pelo aplicativo é Matheus Ferraroni Sanches. Esta versão entra em vigor na data de sua publicação nesta página.</p>${renderAppSection("Dados no aparelho", `
+          <p>O jogo guarda localmente preferências, progresso e dados necessários para retomar sessões. Cenários adicionais solicitados pelo jogador também são armazenados no aparelho. A remoção do aplicativo pode apagar esses dados locais, sujeitos às configurações de backup do sistema.</p>`)}${renderAppSection("Mapas opcionais", `
+          <p>Ao solicitar um cenário adicional, o jogo acessa o serviço de mapas OpenFreeMap. O provedor recebe as solicitações das partes do mapa necessárias, incluindo o endereço IP da conexão. O tratamento pelo provedor segue sua própria política.</p>
+          <p><a class="${appLinkClass}" href="https://openfreemap.org/privacy/">Política de privacidade do OpenFreeMap</a></p>`)}${renderAppSection("Compras", `
+          <p>As compras na versão iOS são processadas pela Apple. A loja fornece informações da transação necessárias para verificar e restaurar os direitos de compra. O tratamento de dados de pagamento pela Apple segue sua política.</p>
+          <p><a class="${appLinkClass}" href="https://www.apple.com/legal/privacy/">Política de privacidade da Apple</a></p>`)}${renderAppSection("Contato e direitos", `
+          <p>Para dúvidas ou solicitações sobre privacidade, use o botão <strong>Contato</strong> desta página.</p>
+          <div>${renderContactButton("pt-BR")}</div>`)}`,
+});
+
 export const renderSitemap = () => `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
@@ -710,6 +739,12 @@ export const renderSitemap = () => `<?xml version="1.0" encoding="UTF-8"?>
   </url>
   <url>
     <loc>${SITE_URL}${magaChessPrivacyPath}</loc>
+  </url>
+  <url>
+    <loc>${SITE_URL}${final36Path}</loc>
+  </url>
+  <url>
+    <loc>${SITE_URL}${final36PrivacyPath}</loc>
   </url>
 </urlset>
 `;

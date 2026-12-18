@@ -6,6 +6,10 @@ import { fileURLToPath } from "node:url";
 
 import { siteContent, supportedLocales } from "../content/site-content.mjs";
 import {
+  final36Path,
+  final36PrivacyPath,
+  renderFinal36App,
+  renderFinal36Privacy,
   magaChessPath,
   magaChessPrivacyPath,
   renderMaGaChessApp,
@@ -114,6 +118,8 @@ for (const locale of supportedLocales) {
 const generatedFiles = new Map([
   ["index.html", renderPage("pt-BR")],
   ["en/index.html", renderPage("en")],
+  [`${final36Path.slice(1)}.html`, renderFinal36App()],
+  [`${final36PrivacyPath.slice(1)}.html`, renderFinal36Privacy()],
   [`${magaChessPath.slice(1)}.html`, renderMaGaChessApp()],
   [`${magaChessPrivacyPath.slice(1)}.html`, renderMaGaChessPrivacy()],
   ["sitemap.xml", renderSitemap()],

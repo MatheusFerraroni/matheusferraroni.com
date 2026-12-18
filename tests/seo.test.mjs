@@ -692,6 +692,8 @@ test("sitemap and robots expose only the intended public routes", () => {
     `${siteOrigin}/en/`,
     `${siteOrigin}/apps/MaGaChess`,
     `${siteOrigin}/apps/MaGaChess/privacidade`,
+    `${siteOrigin}/apps/Final36`,
+    `${siteOrigin}/apps/Final36/privacidade`,
   ]);
   assert.match(robots, /^User-agent: \*$/m);
   assert.match(robots, /^Allow: \/$/m);
